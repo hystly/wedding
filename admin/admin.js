@@ -7,7 +7,8 @@ document.getElementById("adminContainer");
 const tableSorts = {
     users: "id",
     wishes: "id",
-    photos: "id"
+    jb_photos: "id",
+    taiping_photos: "id"
 };
 
 document
@@ -154,11 +155,18 @@ async function loadAllTables(){
         "wishesSummary"
     );
 
-    const photos =
+    const jbPhotos =
     await loadTable(
-        "photos",
+        "jb_photos",
         "photosTable",
         "photosSummary"
+    );
+
+    const taipingPhotos =
+    await loadTable(
+        "taiping_photos",
+        "taipingPhotosTable",
+        "taipingPhotosSummary"
     );
 
     document.getElementById(
@@ -168,7 +176,9 @@ async function loadAllTables(){
         <br><br>
         💌 Wishes: ${wishes}
         <br><br>
-        📸 Photos: ${photos}
+        📸 JB Photos: ${jbPhotos}
+        <br><br>
+        🌲 Taiping Photos: ${taipingPhotos}
     `;
 }
 
@@ -427,7 +437,10 @@ function applySort(data, tableName){
     else if(tableName === "wishes"){
         sortField = "name";
     }
-    else if(tableName === "photos"){
+    else if(
+        tableName === "jb_photos" ||
+        tableName === "taiping_photos"
+    ){
         sortField = "uploader_name";
     }
 
