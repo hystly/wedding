@@ -6,7 +6,7 @@ const SUPABASE_KEY =
 
 const PHOTO_BUCKET = "wedding-photos";
 // taiping_photos, jb_photos
-const PHOTO_TABLE = "taiping_photos";
+let PHOTO_TABLE = "taiping_photos";
 
 const { createClient } = supabase;
 

@@ -431,6 +431,25 @@ function applyLanguage() {
     }
 }
 
+async function loadSettings(){
+
+    const { data, error } =
+    await supabaseClient
+        .from("settings")
+        .select("photo_table")
+        .eq("id", 1)
+        .single();
+
+    if(error){
+        console.error(error);
+        return;
+    }
+
+    PHOTO_TABLE =
+        data.photo_table ||
+        "taiping_photos";
+
+}
 
 loadWishes();
 
@@ -449,7 +468,13 @@ supabaseClient
   )
   .subscribe();
 
-loadPhotos();
+(async () => {
+
+    await loadSettings();
+
+    await loadPhotos();
+
+})();
 
 supabaseClient
   .channel(PHOTO_TABLE)

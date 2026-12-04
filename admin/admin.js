@@ -128,17 +128,6 @@ async function checkPassword(){
     }
 }
 
-async function showAdmin(){
-
-    loginContainer.style.display =
-    "none";
-
-    adminContainer.style.display =
-    "block";
-
-    await loadAllTables();
-}
-
 async function loadAllTables(){
 
     const users =
@@ -543,3 +532,75 @@ document.addEventListener(
     }
 );
 
+async function switchPhotoTable(tableName){
+
+    const { error } =
+    await supabaseClient
+        .from("settings")
+        .update({
+            photo_table: tableName
+        })
+        .eq("id",1);
+
+    if(error){
+        alert(error.message);
+        return;
+    }
+
+    await loadCurrentAlbum();
+
+}
+
+async function loadCurrentAlbum(){
+
+    const { data } =
+    await supabaseClient
+        .from("settings")
+        .select("photo_table")
+        .eq("id",1)
+        .single();
+
+    if(!data) return;
+
+    const toggle =
+        document.getElementById(
+            "photoToggle"
+        );
+
+    toggle.checked =
+        data.photo_table ===
+        "taiping_photos";
+
+}
+
+async function showAdmin(){
+
+    loginContainer.style.display =
+    "none";
+
+    adminContainer.style.display =
+    "block";
+
+    await loadCurrentAlbum();
+
+    await loadAllTables();
+
+}
+
+async function togglePhotoAlbum(){
+
+    const toggle =
+        document.getElementById(
+            "photoToggle"
+        );
+
+    const tableName =
+        toggle.checked
+        ? "taiping_photos"
+        : "jb_photos";
+
+    await switchPhotoTable(
+        tableName
+    );
+
+}
