@@ -874,6 +874,21 @@ function showMostLikedPhoto(data) {
     `;
 }
 
+async function deleteBrokenPhoto(id){
+
+    console.log(
+        "Deleting broken photo:",
+        id
+    );
+
+    await supabaseClient
+        .from("photos")
+        .delete()
+        .eq("id", id);
+
+    nextPhoto();
+}
+
 function showPhoto() {
 
     if (!photosData.length) {
@@ -903,7 +918,10 @@ function showPhoto() {
 
           <img
             src="${photo.image_url}"
-            onerror="showPhoto()">
+            onerror="
+                this.onerror=null;
+                deleteBrokenPhoto(${photo.id});
+            ">
 
           <p class="photo-uploader">
             ${t("uploadedBy")}
