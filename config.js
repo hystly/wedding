@@ -5,6 +5,8 @@ const SUPABASE_KEY =
   "sb_publishable_LHeI9dqWn2qSkIXHDIlQJQ_LbZfMF0a";
 
 const PHOTO_BUCKET = "wedding-photos";
+// taiping_photos, jb_photos
+const PHOTO_TABLE = "taiping_photos";
 
 const { createClient } = supabase;
 

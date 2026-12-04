@@ -452,13 +452,13 @@ supabaseClient
 loadPhotos();
 
 supabaseClient
-  .channel('photos')
+  .channel(PHOTO_TABLE)
   .on(
     'postgres_changes',
     {
       event: '*',
       schema: 'public',
-      table: 'photos'
+      table: PHOTO_TABLE
     },
     () => {
       loadPhotos();
@@ -805,7 +805,7 @@ async function loadPhotos() {
 
     const { data, error } =
       await supabaseClient
-      .from("photos")
+      .from(PHOTO_TABLE)
       .select("*")
       .order(
         "created_at",
@@ -882,7 +882,7 @@ async function deleteBrokenPhoto(id){
     );
 
     await supabaseClient
-        .from("photos")
+        .from(PHOTO_TABLE)
         .delete()
         .eq("id", id);
 
@@ -1057,13 +1057,13 @@ async function likePhoto(id) {
 
     const { data } =
       await supabaseClient
-      .from("photos")
+      .from(PHOTO_TABLE)
       .select("likes")
       .eq("id", id)
       .single();
 
     await supabaseClient
-      .from("photos")
+      .from(PHOTO_TABLE)
       .update({
         likes:
           (data.likes || 0) + 1

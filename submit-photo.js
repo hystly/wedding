@@ -70,7 +70,7 @@ document
       error: insertError
     } =
     await supabaseClient
-      .from("photos")
+      .from(PHOTO_TABLE)
       .insert([
         {
           uploader_name: name,
